@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Maluchechi 💖 My Valentine</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, #1a001a, #000000);
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 120px;
+            font-size: 45px;
+            color: #ff4d6d;
+            text-shadow: 0 0 20px #ff4d6d;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff4d6d; }
+            to { text-shadow: 0 0 30px #ff1a4d; }
+        }
+
+        .buttons {
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 22px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            margin: 20px;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: white;
+            color: #ff4d6d;
+        }
+
+        #message {
+            display: none;
+            margin-top: 40px;
+            font-size: 24px;
+            color: #ffb3c6;
+            animation: fadeIn 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        #rose {
+            display: none;
+            margin-top: 30px;
+            width: 220px;
+            animation: pop 1s ease-in-out;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .heart {
+            position: fixed;
+            color: #ff4d6d;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Maluchechi (Dundumani) 💖<br>Will You Be My Valentine? 💘</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">YES 💖</button>
+        <button id="noBtn">NO 😢</button>
+    </div>
+
+    <div id="message">
+        💕 Maluchechi (Dundumani), thank you for choosing me! 💕 <br><br>
+        Stay hydrated 💧<br>
+        Don’t sit or lie down all the time 😌<br>
+        Do exercise and take care of your health 💪<br><br>
+        I Love You Forever ❤️
+    </div>
+
+    <img id="rose" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Red_Rose.JPG/320px-Red_Rose.JPG">
+
+    <script>
+        let clickCount = 0;
+        let yesBtn = document.getElementById("yesBtn");
+        let noBtn = document.getElementById("noBtn");
+
+        yesBtn.addEventListener("click", function() {
+            clickCount++;
+
+            if (clickCount <= 4) {
+                let currentSize = parseInt(window.getComputedStyle(yesBtn).fontSize);
+                yesBtn.style.fontSize = (currentSize - 5) + "px";
+            }
+
+            if (clickCount === 5) {
+                yesBtn.style.fontSize = "55px";
+                yesBtn.style.padding = "25px 70px";
+                yesBtn.innerHTML = "YESSSS 💖";
+                document.getElementById("message").style.display = "block";
+                document.getElementById("rose").style.display = "block";
+            }
+        });
+
+        noBtn.addEventListener("mouseover", function() {
+            noBtn.style.position = "absolute";
+            noBtn.style.top = Math.random() * window.innerHeight + "px";
+            noBtn.style.left = Math.random() * window.innerWidth + "px";
+        });
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 20 + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+
+</body>
+</html>
